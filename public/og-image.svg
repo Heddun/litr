@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">LITR — Color Sort Puzzle</title>
+  <desc id="desc">LITR wordmark beside colourful sorting tubes on a dark background.</desc>
+  <defs>
+    <radialGradient id="bg" cx="72%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#332651"/>
+      <stop offset="1" stop-color="#14111f"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1010" cy="92" r="230" fill="#ff4d6d" opacity=".06"/>
+  <circle cx="1000" cy="560" r="300" fill="#4cc9f0" opacity=".05"/>
+  <g transform="translate(88 154)">
+    <g transform="rotate(-8 30 30)">
+      <rect width="24" height="24" rx="6" fill="#ff4d6d"/>
+      <rect x="34" width="24" height="24" rx="6" fill="#ff9f1c"/>
+      <rect y="34" width="24" height="24" rx="6" fill="#06d6a0"/>
+      <rect x="34" y="34" width="24" height="24" rx="6" fill="#4cc9f0"/>
+    </g>
+    <text x="86" y="62" fill="#f5f1ff" font-family="Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="14">LITR</text>
+    <text x="4" y="150" fill="#b7aecf" font-family="Arial, sans-serif" font-size="34" font-weight="600">Sort every colour into its own tube.</text>
+    <text x="4" y="205" fill="#b7aecf" font-family="Arial, sans-serif" font-size="28">Endless levels · Daily challenge · No timer</text>
+    <text x="4" y="300" fill="#ffd166" font-family="Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="4">A HEDDUN GAME</text>
+  </g>
+  <g transform="translate(820 112)">
+    <g transform="translate(0 50)">
+      <path d="M0 0v278c0 48 31 80 76 80s76-32 76-80V0" fill="#ffffff08" stroke="#ffffff38" stroke-width="12" stroke-linecap="round"/>
+      <path d="M18 238h116v48c0 33-23 55-58 55s-58-22-58-55z" fill="#4cc9f0"/>
+      <path d="M18 159h116v79H18z" fill="#06d6a0"/>
+      <path d="M18 80h116v79H18z" fill="#ff9f1c"/>
+      <path d="M18 12h116v68H18z" fill="#ff4d6d"/>
+    </g>
+    <g transform="translate(190 0)">
+      <path d="M0 0v278c0 48 31 80 76 80s76-32 76-80V0" fill="#ffffff08" stroke="#ffffff38" stroke-width="12" stroke-linecap="round"/>
+      <path d="M18 238h116v48c0 33-23 55-58 55s-58-22-58-55z" fill="#ff8fe0"/>
+      <path d="M18 159h116v79H18z" fill="#b497ff"/>
+      <path d="M18 80h116v79H18z" fill="#ff4d6d"/>
+      <path d="M18 12h116v68H18z" fill="#ffd166"/>
+    </g>
+  </g>
+</svg>
