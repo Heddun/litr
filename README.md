@@ -1,40 +1,40 @@
-# Pour It — Color Sort Puzzle 🧪
+# LITR — Color Sort Puzzle
 
-A bite-sized, addictive color-sorting puzzle. Pour liquid between tubes until every color is sorted into its own tube. One self-contained HTML file — no build step, no dependencies, works offline.
+LITR is a quick colour-sorting game from Heddun. Pour colours between tubes until every colour is collected in its own tube.
 
-**▶️ Play:** https://audunhedstein.github.io/pour-it/
+The game was previously called **Pour It**. The old public address is kept only as a technical fallback while the Heddun address is the primary home:
 
-## Features
+- Primary: <https://litr.heddun.no/>
+- Technical fallback: <https://pour-it.vercel.app/>
 
-- **Infinite procedurally generated levels** — every level is verified solvable by a built-in solver before you ever see it, so you can never get stuck on an impossible board
-- **Daily Challenge** — one fixed puzzle per day, the same for everyone, separate from your main progress
-- **Daily streak** — consecutive days completed, with an honest reset if you miss a day
-- **Perfect streak** — consecutive 3-star clears
-- **14 achievements** across progression, skill and streaks
-- **6 unlockable themes** — a new color palette every 5 levels cleared
-- **Auto-saved progress** — close it mid-commute, pick up where you left off
-- Undo & reset always available; no lives, no timers, no paywalls
+## What is included
 
-## Running it
+- Endless, procedurally generated levels that are checked for solvability
+- One daily challenge
+- Daily and perfect streaks
+- 14 achievements
+- Six unlockable colour themes
+- Local progress storage
+- Installable PWA with an offline app shell
+- Undo and reset, with no lives, timer or paywall
 
-Open `index.html` in any browser. That's the whole install.
+## Run locally
 
-## Deploying with GitHub Pages
+Serve the repository root with any static web server. Opening the file directly is enough for the core game, but a local server is required to test the service worker and installability.
 
-Settings → Pages → Source: **Deploy from a branch** → Branch: **main**, folder: **/ (root)** → Save.
-Your URL appears at the top of that page after a minute or two.
+## Verify
 
-## How the level generator works
+Run:
 
-Naively shuffling by simulating pours in reverse doesn't work — reverse pours can only relocate whole same-color blocks, never interleave two colors in one tube, so every "shuffled" board comes out already solved.
+```text
+npm test
+```
 
-Instead the generator deals all color segments randomly into tubes, then runs a greedy best-first search (guided by an "excess color groups" heuristic) to confirm a solution exists. If a deal turns out to be unsolvable it's discarded and re-dealt. Many small fast attempts beat one large search, and a wall-clock cap keeps worst-case generation time bounded on slower phones.
+The verification checks the public identity, canonical address, PWA files, icons and inline JavaScript syntax.
 
-Difficulty ramps via color count rather than by removing empty tubes — with only one empty tube most random deals are mathematically unsolvable, which would break the "always solvable" guarantee.
+## Technical notes
 
-## Tech
-
-Vanilla HTML, CSS and JavaScript in a single file. No framework, no bundler, no external runtime dependencies.
+The game is plain HTML, CSS and JavaScript with no runtime dependencies. The internal storage prefix remains `pourit:` so existing progress on a reused origin is not discarded by the rebrand.
 
 ## License
 

@@ -2,8 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Pour It — Color Sort Puzzle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LITR — Color Sort Puzzle</title>
+<meta name="description" content="A quick colour-sorting puzzle with endless levels and a fresh daily challenge. No timers, lives or paywalls.">
+<meta name="theme-color" content="#14111F">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LITR">
+<link rel="canonical" href="https://litr.heddun.no/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LITR by Heddun">
+<meta property="og:title" content="LITR — Color Sort Puzzle">
+<meta property="og:description" content="Sort every colour into its own tube. Endless levels, a daily challenge and no timer.">
+<meta property="og:url" content="https://litr.heddun.no/">
+<meta property="og:image" content="https://litr.heddun.no/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LITR — Color Sort Puzzle">
+<meta name="twitter:description" content="Sort every colour into its own tube. Endless levels, a daily challenge and no timer.">
+<meta name="twitter:image" content="https://litr.heddun.no/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,6 +38,7 @@
     --signature:#FFD166;
   }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden]{ display:none !important; }
   html,body{ height:100%; }
   body{
     margin:0;
@@ -31,7 +52,19 @@
   .app{ min-height:100vh; display:flex; flex-direction:column; padding-bottom: 12px; }
 
   /* Top bar */
-  .topbar{ max-width:560px; width:100%; margin:0 auto; padding: 16px 18px 0; }
+  .topbar{ max-width:560px; width:100%; margin:0 auto; padding: 12px 18px 0; }
+  .brand{
+    display:flex; align-items:center; justify-content:center; gap:9px; margin:0 auto 10px;
+    color:var(--ink); font-family:'Baloo 2', system-ui, sans-serif; line-height:1;
+  }
+  .brandMark{ display:grid; grid-template-columns:repeat(2,7px); gap:3px; transform:rotate(-8deg); }
+  .brandMark i{ width:7px; height:7px; border-radius:2px; display:block; }
+  .brandMark i:nth-child(1){ background:#FF4D6D; }
+  .brandMark i:nth-child(2){ background:#FF9F1C; }
+  .brandMark i:nth-child(3){ background:#06D6A0; }
+  .brandMark i:nth-child(4){ background:#4CC9F0; }
+  .brandName{ font-size:1.28rem; font-weight:800; letter-spacing:.12em; }
+  .brandTag{ color:var(--ink-dim); font-family:'Inter', system-ui, sans-serif; font-size:.58rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
   .topbar-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .topbar-row + .topbar-row{ margin-top:12px; }
   .badgeGroup{ display:flex; align-items:center; gap:10px; }
@@ -80,7 +113,8 @@
     gap:26px 16px; max-width:580px; width:100%; margin:0 auto; padding: 26px 18px 10px;
     flex:1;
   }
-  .tube{ display:flex; flex-direction:column; align-items:center; cursor:pointer; user-select:none; touch-action: manipulation; }
+  .tube{ display:flex; flex-direction:column; align-items:center; cursor:pointer; user-select:none; touch-action:manipulation; padding:0; border:0; background:none; color:inherit; }
+  .tube:focus-visible .tube-body{ outline:3px solid var(--signature); outline-offset:5px; }
   .tube.shake{ animation: tubeShake .4s ease; }
   @keyframes tubeShake{
     10%,90%{ transform:translateX(-2px); }
@@ -216,12 +250,20 @@
   .achTileTitle{ font-weight:700; font-size:.82rem; margin-bottom:2px; }
   .achTileDesc{ color:var(--ink-dim); font-size:.72rem; line-height:1.3; }
   @media (max-width:420px){ .achievementGrid{ grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+  }
 </style>
 </head>
 <body>
 
   <div class="app">
     <header class="topbar">
+      <div class="brand" aria-label="LITR, color sort by Heddun">
+        <span class="brandMark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brandName">LITR</span>
+        <span class="brandTag">by Heddun</span>
+      </div>
       <div class="topbar-row">
         <div class="badgeGroup">
           <div class="streakBadge daily">
@@ -234,28 +276,28 @@
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9L5.7 21l1.7-7L2 9.2l7.1-.6z"/></svg>
             <span id="totalStars">0</span>
           </div>
-          <button class="iconbtn" id="progressBtn" title="Your progress">
+          <button class="iconbtn" id="progressBtn" type="button" title="Your progress" aria-label="Open your progress">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.5 1.8 4.5 4.2 4.9M17 6h3a1 1 0 0 1 1 1c0 2.5-1.8 4.5-4.2 4.9"/></svg>
           </button>
         </div>
       </div>
       <div class="topbar-row">
-        <div class="modeTabs">
-          <button class="modeTab active" id="tabEndless">
+        <div class="modeTabs" role="tablist" aria-label="Game mode">
+          <button class="modeTab active" id="tabEndless" type="button" role="tab" aria-selected="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>
             <span id="tabEndlessLabel">Level 1</span>
           </button>
-          <button class="modeTab" id="tabDaily">
+          <button class="modeTab" id="tabDaily" type="button" role="tab" aria-selected="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
             Daily
             <span class="tabDot" id="dailyTabDot" hidden></span>
           </button>
         </div>
         <div class="controlGroup">
-          <button class="iconbtn" id="undoBtn" title="Undo" disabled>
+          <button class="iconbtn" id="undoBtn" type="button" title="Undo" aria-label="Undo last move" disabled>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
           </button>
-          <button class="iconbtn" id="resetBtn" title="Reset level">
+          <button class="iconbtn" id="resetBtn" type="button" title="Reset level" aria-label="Reset this level">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
           </button>
         </div>
@@ -264,7 +306,7 @@
 
     <p class="hint" id="hint">Tap a tube, then tap another to pour</p>
 
-    <main class="board" id="board"></main>
+    <main class="board" id="board" aria-label="Color sorting board"></main>
 
     <p class="footer">Moves: <span id="moveCount">0</span></p>
 
@@ -283,7 +325,7 @@
 
   <div class="overlay" id="winOverlay" hidden>
     <div class="confettiLayer" id="confettiLayer"></div>
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <h2 id="modalTitle">Level Cleared!</h2>
       <p class="modalSubtitle" id="modalSubtitle"></p>
       <div class="starsRow" id="modalStars">
@@ -294,15 +336,15 @@
       <p class="movesStat">Moves: <span id="modalMoves">0</span></p>
       <p class="milestoneLine" id="milestoneLine" hidden></p>
       <p class="streakLine" id="streakLine" hidden></p>
-      <button class="cta" id="primaryModalBtn">Next Level →</button>
-      <button class="ghostbtn" id="replayBtn">Replay this level</button>
+      <button class="cta" id="primaryModalBtn" type="button">Next Level →</button>
+      <button class="ghostbtn" id="replayBtn" type="button">Replay this level</button>
     </div>
   </div>
 
   <div class="overlay" id="progressOverlay" hidden>
-    <div class="modal wide">
-      <button class="closeBtn" id="closeProgressBtn">✕</button>
-      <h2>Your Progress</h2>
+    <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="progressTitle">
+      <button class="closeBtn" id="closeProgressBtn" type="button" aria-label="Close progress">✕</button>
+      <h2 id="progressTitle">Your Progress</h2>
       <div class="statsGrid" id="statsGrid"></div>
       <p class="sectionLabel">Themes</p>
       <div class="themeRow" id="themeRow"></div>
@@ -329,6 +371,10 @@
     '#C77DFF', // orchid purple
     '#8AC926', // olive lime
     '#00F5D4'  // turquoise
+  ];
+  const COLOR_NAMES = [
+    'cherry red', 'amber', 'jade green', 'sky blue', 'violet', 'pink',
+    'lime green', 'blue', 'crimson', 'orchid purple', 'olive green', 'turquoise'
   ];
 
   // ---------- difficulty curve ----------
@@ -602,9 +648,11 @@
   function createBoard(){
     board.innerHTML = '';
     tubeEls = tubes.map((t, i) => {
-      const wrap = document.createElement('div');
+      const wrap = document.createElement('button');
+      wrap.type = 'button';
       wrap.className = 'tube';
       wrap.dataset.idx = i;
+      wrap.setAttribute('aria-pressed', 'false');
       const body = document.createElement('div');
       body.className = 'tube-body';
       for (let r = 0; r < CAPACITY; r++){
@@ -634,6 +682,10 @@
         slot.classList.remove('filled');
       }
     }
+    const layers = t.map(color => COLOR_NAMES[color] || 'unknown color');
+    el.setAttribute('aria-label', t.length
+      ? `Tube ${i + 1}, bottom to top: ${layers.join(', ')}`
+      : `Tube ${i + 1}, empty`);
   }
 
   function updateMoveCounter(){ moveCountEl.textContent = moveCount; }
@@ -701,11 +753,13 @@
       selectedIndex = idx;
       tubeEls[idx].querySelector('.tube-body').style.setProperty('--lift', '-16px');
       tubeEls[idx].classList.add('selected');
+      tubeEls[idx].setAttribute('aria-pressed', 'true');
       return;
     }
     if (idx === selectedIndex){
       tubeEls[idx].querySelector('.tube-body').style.removeProperty('--lift');
       tubeEls[idx].classList.remove('selected');
+      tubeEls[idx].setAttribute('aria-pressed', 'false');
       selectedIndex = null;
       return;
     }
@@ -747,6 +801,7 @@
     await sleep(300);
     fromBody.style.removeProperty('--lift');
     fromEl.classList.remove('selected');
+    fromEl.setAttribute('aria-pressed', 'false');
     selectedIndex = null;
     locked = false;
     updateUndoButtonState();
@@ -884,6 +939,8 @@
   function updateModeUI(){
     tabEndless.classList.toggle('active', mode === 'endless');
     tabDaily.classList.toggle('active', mode === 'daily');
+    tabEndless.setAttribute('aria-selected', String(mode === 'endless'));
+    tabDaily.setAttribute('aria-selected', String(mode === 'daily'));
   }
 
   tabEndless.addEventListener('click', switchToEndless);
@@ -1120,26 +1177,79 @@
   progressBtn.addEventListener('click', () => { renderProgressOverlay(); progressOverlay.hidden = false; });
   closeProgressBtn.addEventListener('click', () => { progressOverlay.hidden = true; });
 
+  // ---------- storage adapter ----------
+  // Uses a host-provided storage adapter when one is available and falls
+  // back to localStorage on a normal static host so progress persists.
+  // If both are unavailable (private mode, blocked storage) the game
+  // still plays fine — it just won't remember anything.
+  const Store = (function(){
+    const PREFIX = 'pourit:';
+    const hasHostStorage = !!(window.storage && typeof window.storage.get === 'function');
+    let hasLocal = false;
+    if (!hasHostStorage){
+      try {
+        const probe = PREFIX + '__probe';
+        window.localStorage.setItem(probe, '1');
+        window.localStorage.removeItem(probe);
+        hasLocal = true;
+      } catch (e) { hasLocal = false; }
+    }
+    return {
+      available: hasHostStorage || hasLocal,
+      async get(key){
+        if (hasHostStorage){
+          try {
+            const res = await window.storage.get(key);
+            return (res && res.value) ? res.value : null;
+          } catch (e) { return null; }
+        }
+        if (hasLocal){
+          try { return window.localStorage.getItem(PREFIX + key); } catch (e) { return null; }
+        }
+        return null;
+      },
+      set(key, value){
+        if (hasHostStorage){
+          try {
+            const p = window.storage.set(key, value);
+            if (p && p.catch) p.catch(() => {});
+          } catch (e) { /* non-fatal */ }
+          return;
+        }
+        if (hasLocal){
+          try { window.localStorage.setItem(PREFIX + key, value); } catch (e) { /* quota/private mode */ }
+        }
+      },
+      remove(key){
+        if (hasHostStorage){
+          try {
+            const p = window.storage.delete(key);
+            if (p && p.catch) p.catch(() => {});
+          } catch (e) { /* non-fatal */ }
+          return;
+        }
+        if (hasLocal){
+          try { window.localStorage.removeItem(PREFIX + key); } catch (e) { /* non-fatal */ }
+        }
+      }
+    };
+  })();
+
   // ---------- persistence ----------
   function saveProgress(levelOverride){
     const lvl = levelOverride !== undefined ? levelOverride : currentLevel;
-    if (!window.storage) return;
     const payload = {
       level: lvl, stars: starsMap, dailyStreak, perfectStreak, stats,
       achievements: achievementsUnlocked, unlockedThemes, activeTheme
     };
-    try {
-      const p = window.storage.set('progress', JSON.stringify(payload));
-      if (p && p.catch) p.catch(() => {});
-    } catch (e) { /* non-fatal */ }
+    Store.set('progress', JSON.stringify(payload));
   }
 
   async function loadProgress(){
-    if (!window.storage) return;
     try {
-      const res = await window.storage.get('progress');
-      if (res && res.value){
-        const p = JSON.parse(res.value);
+      const raw = await Store.get('progress');
+      if (raw){
+        const p = JSON.parse(raw);
         currentLevel = p.level || 1;
         starsMap = p.stars || {};
         dailyStreak = Object.assign({ current:0, best:0, lastCompletedDate:null }, p.dailyStreak || {});
@@ -1149,21 +1259,16 @@
         unlockedThemes = p.unlockedThemes || ['golden'];
         activeTheme = p.activeTheme || 'golden';
       }
-    } catch (e) { /* first run or unavailable */ }
+    } catch (e) { /* first run or corrupt payload — start fresh */ }
   }
 
   function saveDailyState(meta){
-    if (!window.storage) return;
-    try {
-      const p = window.storage.set('dailyState', JSON.stringify(meta));
-      if (p && p.catch) p.catch(() => {});
-    } catch (e) { /* non-fatal */ }
+    Store.set('dailyState', JSON.stringify(meta));
   }
   async function loadDailyState(){
-    if (!window.storage) return null;
     try {
-      const res = await window.storage.get('dailyState');
-      if (res && res.value) return JSON.parse(res.value);
+      const raw = await Store.get('dailyState');
+      if (raw) return JSON.parse(raw);
     } catch (e) { /* none yet */ }
     return null;
   }
@@ -1193,6 +1298,10 @@
     updateDailyStreakUI();
     mode = 'endless';
     updateModeUI();
+    dailyMeta = null;
+    dailyLiveCache = null;
+    Store.remove('dailyState');
+    updateDailyTabDot();
     saveProgress(1);
     startLevel(1);
   });
@@ -1215,6 +1324,13 @@
   })();
 
 })();
+</script>
+<script>
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
 </script>
 </body>
 </html>

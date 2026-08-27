@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://litr.heddun.no/sitemap.xml

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">LITR app icon</title>
+  <desc id="desc">Four bright colour layers inside a dark sorting tube.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="20%" r="85%">
+      <stop offset="0" stop-color="#2d2148"/>
+      <stop offset="1" stop-color="#14111f"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".4" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M161 110v229c0 59 39 99 95 99s95-40 95-99V110" fill="#ffffff0a" stroke="#ffffff42" stroke-width="18" stroke-linecap="round"/>
+  <path d="M184 316h144v39c0 36-29 65-72 65s-72-29-72-65z" fill="#4cc9f0"/>
+  <path d="M184 247h144v69H184z" fill="#06d6a0"/>
+  <path d="M184 178h144v69H184z" fill="#ff9f1c"/>
+  <path d="M184 119h144v59H184z" fill="#ff4d6d"/>
+  <path d="M184 119h32v236c0 26 17 47 43 62-46 2-75-24-75-62z" fill="url(#shine)"/>
+  <path d="M161 110h190" stroke="#f5f1ff" stroke-opacity=".85" stroke-width="18" stroke-linecap="round"/>
+</svg>
